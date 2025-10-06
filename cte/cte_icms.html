@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumo ICMS</title>
+    <link rel="icon" href="../favicon.png" type="image/png">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.4;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            flex: 1;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4a86e8, #3367d6);
+            color: white;
+            padding: 20px;
+            margin: -20px -20px 30px -20px;
+            border-radius: 8px 8px 0 0;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #c9daf8, #a4c2f4);
+            color: #000;
+            padding: 12px 15px;
+            margin: 20px 0 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 1.1em;
+            text-align: center;
+        }
+        
+        .subsection-header {
+            background: linear-gradient(135deg, #daf2d4, #b5e6a2);
+            padding: 10px 15px;
+            margin: 15px 0 10px 0;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+        }
+        
+        .subsection-header .compliance {
+            flex: 4;
+            text-align: center;
+        }
+        
+        .subsection-header .infor {
+            flex: 6;
+            text-align: center;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+        
+        th {
+            background-color: #daf2d4;
+            color: #000;
+            padding: 12px 8px;
+            text-align: center;
+            font-weight: 600;
+            border: 1px solid #666;
+            vertical-align: middle;
+        }
+        
+        th.compliance-col {
+            background-color: #daf2d4;
+        }
+        
+        th.infor-col {
+            background-color: #b5e6a2;
+        }
+        
+        td {
+            padding: 10px 8px;
+            border: 1px solid #666;
+            vertical-align: top;
+        }
+        
+        td.obrig-sim {
+            background-color: #daf2d4;
+            font-weight: bold;
+            text-align: left;
+            padding-left: 15px;
+        }
+        
+        td.obrig-nao {
+            background-color: #daf2d4;
+            font-weight: bold;
+            text-align: left;
+            padding-left: 15px;
+        }
+        
+        td.compliance-col {
+            background-color: #daf2d4;
+        }
+        
+        td.infor-col {
+            background-color: #b5e6a2;
+            text-align: center;
+        }
+        
+        td.obs-col {
+            background-color: #b5e6a2;
+            text-align: left;
+        }
+        
+        .campo-destaque {
+            font-weight: bold;
+            color: #0d47a1;
+        }
+        
+        .x-placeholder {
+            color: #999;
+        }
+        
+        .rowspan-cell {
+            vertical-align: middle;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            color: #666;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            table {
+                font-size: 0.75em;
+            }
+            
+            th, td {
+                padding: 6px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Mapeamento para ENTRADA de CTe (INFOR X CSF)</h1>
+        </div>
+
+        <div class="section-header">
+            Dados de Informações de Registro Analítico de ICMS
+        </div>
+
+        <div class="subsection-header">
+            <span class="compliance">COMPLIANCE</span>
+            <span class="infor">INFOR</span>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th class="compliance-col">Obrig.</th>
+                    <th class="compliance-col">ID</th>
+                    <th class="compliance-col">Campo CSF</th>
+                    <th class="compliance-col">Descrição</th>
+                    <th class="infor-col">Tabela<br>INFOR</th>
+                    <th class="infor-col">Campo<br>INFOR</th>
+                    <th class="infor-col">Datatype</th>
+                    <th class="infor-col">Tamanho</th>
+                    <th class="infor-col">Tabela<br>Referência</th>
+                    <th class="infor-col">Observações/Regras</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="obrig-nao">&nbsp;</td>
+                    <td class="compliance-col">C01</td>
+                    <td class="compliance-col"><span class="campo-destaque">regImpostoIcms</span></td>
+                    <td class="compliance-col">Grupo de informações de Registro Analítico de ICMS</td>
+                    <td class="infor-col">Inicio de XML</td>
+                    <td class="infor-col">Inicio de XML</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">C02</td>
+                    <td class="compliance-col"><span class="campo-destaque">codStIcms</span></td>
+                    <td class="compliance-col">Código da situação tributária de ICMS</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">cbic</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">2</td>
+                    <td class="infor-col">btfit821.cbic</td>
+                    <td class="obs-col">CASE length(cbic) WHEN 0 THEN '90' ELSE cbic<br><br>Aqui, é verificado se existe algo no campo da Situação tributária do ICMS (cbic), caso não exista, será gravado "90". Se houver algo, prevalece o que estiver no campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">C03</td>
+                    <td class="compliance-col"><span class="campo-destaque">cfop</span></td>
+                    <td class="compliance-col">Código do CFOP</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">opfc</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">replace(imp.opfc, '.', '')<br><br>O campo é tratado para gravação sem o ponto.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">C04</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmOrigMerc</span></td>
+                    <td class="compliance-col">Origem da mercadoria de ICMS</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">sour</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">1</td>
+                    <td class="infor-col">btfit801.sour</td>
+                    <td class="obs-col">CASE length(sour) WHEN 0 THEN '0' ELSE sour<br><br>Aqui, é verificado se existe algo no campo da Origem das mercadorias (sour), caso não exista, será gravado "0". Se houver algo, prevalece o que estiver no campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">C05</td>
+                    <td class="compliance-col"><span class="campo-destaque">codObsLanctoFiscal</span></td>
+                    <td class="compliance-col">Código da observação do lançamento fiscal</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">C06</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlOper</span></td>
+                    <td class="compliance-col">Valor da operação na combinação de CST_ICMS</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">gamt</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">sum(vlOper) vlOper ...<br>from (imp.gamt vlOper)<br><br>Será realizada a somatória do Preço Total (gamt) para gravação do campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao rowspan-cell" rowspan="3">NÃO</td>
+                    <td class="compliance-col rowspan-cell" rowspan="3">C07</td>
+                    <td class="compliance-col rowspan-cell" rowspan="3"><span class="campo-destaque">Alíquota</span></td>
+                    <td class="compliance-col rowspan-cell" rowspan="3">Alíquota de ICMS</td>
+                    <td class="infor-col rowspan-cell" rowspan="3">btfit821</td>
+                    <td class="infor-col">cali</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">Double</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">8</td>
+                    <td class="infor-col rowspan-cell" rowspan="2"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col rowspan-cell" rowspan="3">WHEN imp.cbic in ('00', '10', '20', '90') and (imp.cotr = 0 or imp.cotr is null)<br>THEN imp.cali<br>WHEN imp.cbic in ('51') THEN imp.cali<br>ELSE 0<br><br>Se a situação tributária do ICMS (cbic) for 00, 10, 20 ou 90 e não houver Outros valores de ICMS (cotr), será utilizado o campo "cali", assim como quando "cbic" for 51. Se nenhum dos casos, então será gravado 0.</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">cotr</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">cbic</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">2</td>
+                    <td class="infor-col">btfit821.cbic</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao rowspan-cell" rowspan="3">NÃO</td>
+                    <td class="compliance-col rowspan-cell" rowspan="3">C08</td>
+                    <td class="compliance-col rowspan-cell" rowspan="3"><span class="campo-destaque">vlBcIcms</span></td>
+                    <td class="compliance-col rowspan-cell" rowspan="3">Parcela correspondente ao "Valor da base de cálculo do ICMS"</td>
+                    <td class="infor-col rowspan-cell" rowspan="3">btfit821</td>
+                    <td class="infor-col">cbas</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">Double</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col rowspan-cell" rowspan="3">WHEN imp.cbic in ('00', '10', '20', '90') and (imp.cotr = 0 or imp.cotr is null) THEN imp.cbas<br>WHEN imp.cbic in ('51') then imp.ctri<br>ELSE 0<br><br>Se a situação tributária do ICMS (cbic) for 00, 10, 20 ou 90 e não houver outros valores de ICMS (cotr), será utilizado o ICMS Base (cbas). Quando for 51, será utilizado o Valor do ICMS tributável (ctri).<br>Se nenhum dos casos, será gravado 0.</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">ctri</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                </tr>
+                <tr>
+                    <td class="infor-col">cbic</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">2</td>
+                    <td class="infor-col">btfit821.cbic</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao rowspan-cell" rowspan="3">NÃO</td>
+                    <td class="compliance-col rowspan-cell" rowspan="3">C09</td>
+                    <td class="compliance-col rowspan-cell" rowspan="3"><span class="campo-destaque">vlIcms</span></td>
+                    <td class="compliance-col rowspan-cell" rowspan="3">Parcela correspondente ao "Valor do ICMS"</td>
+                    <td class="infor-col rowspan-cell" rowspan="3">btfit821</td>
+                    <td class="infor-col">cval</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">Double</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">8</td>
+                    <td class="infor-col rowspan-cell" rowspan="2"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col rowspan-cell" rowspan="3">WHEN imp.cbic in ('00', '10', '20', '90') and (imp.cotr = 0 or imp.cotr is null or imp.cval > 0) THEN imp.cval<br>WHEN imp.cbic in ('51') THEN imp.cval<br>ELSE 0<br><br>Se a Situação tributária do ICMS (cbic) for 00, 10, 20 ou 90 e não houver Outros valores de ICMS (cotr), será utilizado o Valor de ICMS (cval), assim como quando "cbic" for 51. Se nenhum dos casos, será enviado 0.</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">cotr</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">cbic</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">2</td>
+                    <td class="infor-col">btfit821.cbic</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao rowspan-cell" rowspan="2">NÃO</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">C010</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2"><span class="campo-destaque">vlRedBcIcms</span></td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">Valor não tributado em função da redução da base de cálculo do ICMS</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">btfit821</td>
+                    <td class="infor-col">vcon</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">Double</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">8</td>
+                    <td class="infor-col rowspan-cell" rowspan="2"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col rowspan-cell" rowspan="2">WHEN cbic in ('20', '70') THEN imp.vcon - imp.cbas ELSE 0<br><br>Se a Situação tributária do ICMS (cbic) for 20 ou 70, será utilizada a diferença entre o Valor Contábil (vcon) e o ICMS Base (cbas). Caso contrário será gravado 0.</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">cbas</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">C11</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlBaseOutro</span></td>
+                    <td class="compliance-col">Outros Valores de Base de Cálculo</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">cotr</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao rowspan-cell" rowspan="2">NÃO</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">C12</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2"><span class="campo-destaque">aliquotaOutro</span></td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">Alíquota aplicada para base e valor do imposto outros</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">btfit821</td>
+                    <td class="infor-col">cali</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col rowspan-cell" rowspan="2">WHEN imp.cotr > 0 and imp.cbic in ('60', '90') THEN imp.cali ELSE 0<br><br>Caso houver Outros valores de ICMS (cotr) e a situação tributária do ICMS (cbic) for 60 ou 90, será gravada a Alíquota de ICMS (cali). Caso contrário será gravado 0.</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">cbic</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">2</td>
+                    <td class="infor-col">btfit821.cbic</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao rowspan-cell" rowspan="3">NÃO</td>
+                    <td class="compliance-col rowspan-cell" rowspan="3">C13</td>
+                    <td class="compliance-col rowspan-cell" rowspan="3"><span class="campo-destaque">vlImpOutro</span></td>
+                    <td class="compliance-col rowspan-cell" rowspan="3">Outros Valores de Impostos Tributados</td>
+                    <td class="infor-col rowspan-cell" rowspan="3">btfit821</td>
+                    <td class="infor-col">cval</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">Double</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">8</td>
+                    <td class="infor-col rowspan-cell" rowspan="2"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col rowspan-cell" rowspan="3">WHEN imp.cotr > 0 and imp.cbic in ('60', '90') THEN imp.cval ELSE 0<br><br>Caso houver Outros valores de ICMS (cotr) e a situação tributária do ICMS (cbic) for 60 ou 90, será gravada o Valor de ICMS (cval). Caso contrário será gravado 0.</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">cotr</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">cbic</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">2</td>
+                    <td class="infor-col">btfit821.cbic</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao rowspan-cell" rowspan="3">NÃO</td>
+                    <td class="compliance-col rowspan-cell" rowspan="3">C14</td>
+                    <td class="compliance-col rowspan-cell" rowspan="3"><span class="campo-destaque">vlBaseIsenta</span></td>
+                    <td class="compliance-col rowspan-cell" rowspan="3">Valor da Base de Cálculo Isento de Imposto</td>
+                    <td class="infor-col rowspan-cell" rowspan="3">btfit821</td>
+                    <td class="infor-col">cbas</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">Double</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">8</td>
+                    <td class="infor-col rowspan-cell" rowspan="2"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col rowspan-cell" rowspan="3">WHEN imp.cbic in ('40', '41') THEN imp.cbas<br>WHEN imp.cbic in ('20', '70') THEN imp.cisn<br>ELSE 0<br><br>Caso a Situação tributária do ICMS (cbic) for 40 ou 41, será gravado o ICMS Base (cbas), se for 20 ou 70, será gravado o Valor isento de ICMS (cisn). Caso contrário, será gravado 0.</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">cisn</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">cbic</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">2</td>
+                    <td class="infor-col">btfit821.cbic</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <p style="text-align: center; margin-top: 30px; color: #666; font-size: clamp(12px, 2vw, 14px);">
+        📊<em> Gerado com base na Planilha <b>Mapeamento CTe Entrada</b></em><br>
+        <small style="display: block; margin-top: 5px; opacity: 0.7;">
+            📁 Constante do arquivo <b>DE x PARA CSF - INFOR - CTe Entrada.xlsx</b>
+        </small>
+    </p>
+    <div class="footer">
+        &copy; 2025 Compliance Soluções. Todos os direitos reservados.
+        <p style="font-size: 0.8em;">Integração desenvolvida e mantida por <a href="https://inovarebr.com/"><img src="../favicon_1.png" alt="Inovare" title="Inovare Soluções e Sistemas"></a></p>
+    </div>
+</body>
+</html>

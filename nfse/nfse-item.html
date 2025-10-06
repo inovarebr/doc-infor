@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item da NFSe</title>
+    <link rel="icon" href="../favicon.png" type="image/png">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.4;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            flex: 1;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4a86e8, #3367d6);
+            color: white;
+            padding: 20px;
+            margin: -20px -20px 30px -20px;
+            border-radius: 8px 8px 0 0;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #c9daf8, #a4c2f4);
+            color: #000;
+            padding: 12px 15px;
+            margin: 20px 0 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 1.1em;
+            text-align: center;
+        }
+        
+        .subsection-header {
+            background: linear-gradient(135deg, #daf2d4, #b5e6a2);
+            padding: 10px 15px;
+            margin: 15px 0 10px 0;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+        }
+        
+        .subsection-header .compliance {
+            flex: 4;
+            text-align: center;
+        }
+        
+        .subsection-header .infor {
+            flex: 6;
+            text-align: center;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+        
+        th {
+            background-color: #daf2d4;
+            color: #000;
+            padding: 12px 8px;
+            text-align: center;
+            font-weight: 600;
+            border: 1px solid #666;
+            vertical-align: middle;
+        }
+        
+        th.compliance-col {
+            background-color: #daf2d4;
+        }
+        
+        th.infor-col {
+            background-color: #b5e6a2;
+        }
+        
+        td {
+            padding: 10px 8px;
+            border: 1px solid #666;
+            vertical-align: top;
+        }
+        
+        td.obrig-sim {
+            background-color: #daf2d4;
+            font-weight: bold;
+            text-align: left;
+            padding-left: 15px;
+        }
+        
+        td.obrig-nao {
+            background-color: #daf2d4;
+            font-weight: bold;
+            text-align: left;
+            padding-left: 15px;
+        }
+        
+        td.compliance-col {
+            background-color: #daf2d4;
+        }
+        
+        td.infor-col {
+            background-color: #b5e6a2;
+            text-align: center;
+        }
+        
+        td.obs-col {
+            background-color: #b5e6a2;
+            text-align: left;
+        }
+        
+        .campo-destaque {
+            font-weight: bold;
+            color: #0d47a1;
+        }
+        
+        .x-placeholder {
+            color: #999;
+        }
+        
+        .rowspan-cell {
+            vertical-align: middle;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            color: #666;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            table {
+                font-size: 0.75em;
+            }
+            
+            th, td {
+                padding: 6px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Mapamento para ENTRADA de NFSe (INFOR X CSF)</h1>
+        </div>
+
+        <div class="section-header">
+            Dados de Informações do Item do Serviço Prestado
+        </div>
+
+        <div class="subsection-header">
+            <span class="compliance">COMPLIANCE</span>
+            <span class="infor">INFOR</span>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th class="compliance-col">Obrig.</th>
+                    <th class="compliance-col">ID</th>
+                    <th class="compliance-col">Campo CSF</th>
+                    <th class="compliance-col">Descrição</th>
+                    <th class="infor-col">Tabela<br>INFOR</th>
+                    <th class="infor-col">Campo<br>INFOR</th>
+                    <th class="infor-col">Datatype</th>
+                    <th class="infor-col">Tamanho</th>
+                    <th class="infor-col">Tabela<br>Referência</th>
+                    <th class="infor-col">Observações/Regras</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="obrig-sim">&nbsp;</td>
+                    <td class="compliance-col">B01</td>
+                    <td class="compliance-col"><span class="campo-destaque">itens</span></td>
+                    <td class="compliance-col">Grupo de informações de Itens</td>
+                    <td class="infor-col">Início de XML</td>
+                    <td class="infor-col">Início de XML</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">B02</td>
+                    <td class="compliance-col"><span class="campo-destaque">nroItem</span></td>
+                    <td class="compliance-col">Número de sequencia do item</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">line</td>
+                    <td class="infor-col">Integer</td>
+                    <td class="infor-col">2</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">B03</td>
+                    <td class="compliance-col"><span class="campo-destaque">codItemServ</span></td>
+                    <td class="compliance-col">Código do Item/Serviço</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">itsc</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">30</td>
+                    <td class="infor-col">btfit801.itmc</td>
+                    <td class="obs-col">trim(ni.itsc)<br><br>Serão removidos os espaçamentos iniciais e finais do campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">B04</td>
+                    <td class="compliance-col"><span class="campo-destaque">descricao</span></td>
+                    <td class="compliance-col">Descrição do Serviço</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">dsca</td>
+                    <td class="infor-col">Multibyte</td>
+                    <td class="infor-col">480</td>
+                    <td class="infor-col">btfit300.dsca</td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">B05</td>
+                    <td class="compliance-col"><span class="campo-destaque">cfop</span></td>
+                    <td class="compliance-col">CFOP utilizado para emissão da Nota Fiscal de Serviço</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">opfc</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">20</td>
+                    <td class="infor-col">btfit820.opfc</td>
+                    <td class="obs-col">replace(ni.opfc, '.', '')<br><br>Serão removidos os pontos do campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">B06</td>
+                    <td class="compliance-col"><span class="campo-destaque">cnae</span></td>
+                    <td class="compliance-col">Dados de Informações do Item do Serviço Prestado</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, a string vazia '' é diretamente atribuída ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">B07</td>
+                    <td class="compliance-col"><span class="campo-destaque">cdListaServ</span></td>
+                    <td class="compliance-col">Código da Lista de Serviços 116/2003.</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">cism</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">20</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">B08</td>
+                    <td class="compliance-col"><span class="campo-destaque">codTribMunicipio</span></td>
+                    <td class="compliance-col">Código de Tributação do Município.</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">cser</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">15</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">B09</td>
+                    <td class="compliance-col"><span class="campo-destaque">codBaseCalcCredPc</span></td>
+                    <td class="compliance-col">Código da Natureza de Base de Cálculo do Crédito de PIS/COFINS.</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">pccb</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">2</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">WHEN ni.pccb is not null THEN ni.pccb<br>WHEN ni.vpis > 0 or ni.vcof > 0 and ni.pccb is null THEN '03'<br>ELSE null<br><br>Caso o Código da Base de Cálculo do Crédito PIS/COFINS (pccb) tiver conteúdo, este será gravado. Caso contrário, será validado se o Valor do PIS/PASEP ou o Valor do COFINS existem para gravar 03 no campo. Se não forem atendidas estas condições, será gravado Null.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">B10</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmIndOrigCred</span></td>
+                    <td class="compliance-col">Indicador da Origem do Crédito</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">CASE isnull(substring(ni.opfc, 1,1),'1')<br>&nbsp;&nbsp;WHEN '3' THEN 1<br>&nbsp;&nbsp;ELSE 0<br><br>Aqui, é analisado o primeiro caractere do CFOP, caso seja 3, será gravado 1, qualquer outro caso 0.<br><br>*Regra CSF:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 – Operação no mercado interno<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 – Operação de importação</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">B11</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtPgtoPis</span></td>
+                    <td class="compliance-col">Data de Pagamento do PIS – Importação</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">B12</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtPgtoCofins</span></td>
+                    <td class="compliance-col">Data de Pagamento do COFINS – Importação</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">B13</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmLocalExecServ</span></td>
+                    <td class="compliance-col">Local da execução do serviço</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">CASE isnull(substring(ni.opfc, 1,1),'1')<br>&nbsp;&nbsp;WHEN '7' THEN 1<br>&nbsp;&nbsp;ELSE 0<br><br>Aqui, é analisado o primeiro caractere do CFOP, caso seja 7, será gravado 1, qualquer outro caso 0.<br><br>*Regra CSF:<br>0 – Executado no País;<br>1 – Executado no Exterior, cujo resultado se verifique no País.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">B14</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmTribMunPrest</span></td>
+                    <td class="compliance-col">Se a tributação será no município do prestador</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor 1 é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">B15</td>
+                    <td class="compliance-col"><span class="campo-destaque">cidadeIbge</span></td>
+                    <td class="compliance-col">IBGE da Cidade de Prestação do Serviço</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">miss</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">15</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">substring(nf.miss,8,7)<br><br>Serão utilizados para gravação 7 caracteres, a partir do oitavo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">B16</td>
+                    <td class="compliance-col"><span class="campo-destaque">codCta</span></td>
+                    <td class="compliance-col">Código da Conta Contábil.</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">leac</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">100</td>
+                    <td class="infor-col">btfit070.leac</td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">B17</td>
+                    <td class="compliance-col"><span class="campo-destaque">codCentroCusto</span></td>
+                    <td class="compliance-col">Código do Centro de Custo.</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">cosc</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">15</td>
+                    <td class="infor-col">btfit075.dim1</td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">B18</td>
+                    <td class="compliance-col"><span class="campo-destaque">cdCidadeBeneficFiscal</span></td>
+                    <td class="compliance-col">Código do benefício fiscal fornecido pela cidade de escrituração do documento fiscal de serviço</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">B19</td>
+                    <td class="compliance-col"><span class="campo-destaque">cdTpServReinf</span></td>
+                    <td class="compliance-col">Código identificador da classificação do serviço disponibilizado pelo SPED EFD- REINF</td>
+                    <td class="infor-col">btfit807</td>
+                    <td class="infor-col">rscc</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">9</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">(SELECT max(rscc) FROM ln_btfit807 WHERE compnr = nf.compnr AND trim(itsc) = trim(ni.itsc))<br><br>Para o campo cdTpServReinf, é realizado um subselect para buscar</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">B20</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmIndCprb</span></td>
+                    <td class="compliance-col">Indicador de CPRB</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">B21</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlDesc</span></td>
+                    <td class="compliance-col">Valor do desconto</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">disc</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col">btfit820.disc</td>
+                    <td class="obs-col">WHEN ni.disc < 0 then ni.disc * (-1) ELSE 0<br><br>Aqui, será tratado para que o valor negativo de desconto do campo "disc" seja apresentado de forma positiva. Caso este valor seja zerado ou positivo, será gravado 0.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <p style="text-align: center; margin-top: 30px; color: #666; font-size: clamp(12px, 2vw, 14px);">
+        📊<em> Gerado com base na Planilha <b>Item</b></em><br>
+        <small style="display: block; margin-top: 5px; opacity: 0.7;">
+            📁 Constante do arquivo <b>DE x PARA CSF - INFOR - NFSe Entrada.xlsx</b>
+        </small>
+    </p>
+    <div class="footer">
+        &copy; 2025 Compliance Soluções. Todos os direitos reservados.
+        <p style="font-size: 0.8em;">Integração desenvolvida e mantida por <a href="https://inovarebr.com/"><img src="../favicon_1.png" alt="Inovare" title="Inovare Soluções e Sistemas"></a></p>
+    </div>
+</body>
+</html>

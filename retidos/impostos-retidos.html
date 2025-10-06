@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impostos Retidos</title>
+    <link rel="icon" href="../favicon.png" type="image/png">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.4;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            flex: 1;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4a86e8, #3367d6);
+            color: white;
+            padding: 20px;
+            margin: -20px -20px 30px -20px;
+            border-radius: 8px 8px 0 0;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #c9daf8, #a4c2f4);
+            color: #000;
+            padding: 12px 15px;
+            margin: 20px 0 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 1.1em;
+            text-align: center;
+        }
+        
+        .subsection-header {
+            background: linear-gradient(135deg, #daf2d4, #b5e6a2);
+            padding: 10px 15px;
+            margin: 15px 0 10px 0;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+        }
+        
+        .subsection-header .compliance {
+            flex: 4;
+            text-align: center;
+        }
+        
+        .subsection-header .infor {
+            flex: 6;
+            text-align: center;
+        }
+        
+        .notice-box {
+            background: linear-gradient(135deg, #c9daf8, #a4c2f4);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            border: 1px solid #666;
+        }
+        
+        .tax-type-header {
+            background: linear-gradient(135deg, #f5c6ab, #f4b299);
+            color: #000;
+            padding: 12px 15px;
+            margin: 20px 0 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 1.1em;
+            text-align: center;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+        
+        th {
+            background-color: #daf2d4;
+            color: #000;
+            padding: 12px 8px;
+            text-align: center;
+            font-weight: 600;
+            border: 1px solid #666;
+            vertical-align: middle;
+        }
+        
+        th.compliance-col {
+            background-color: #daf2d4;
+        }
+        
+        th.infor-col {
+            background-color: #b5e6a2;
+        }
+        
+        td {
+            padding: 10px 8px;
+            border: 1px solid #666;
+            vertical-align: top;
+        }
+        
+        td.obrig-sim {
+            background-color: #daf2d4;
+            font-weight: bold;
+            text-align: left;
+            padding-left: 15px;
+        }
+        
+        td.obrig-nao {
+            background-color: #daf2d4;
+            text-align: left;
+            padding-left: 15px;
+        }
+        
+        td.compliance-col {
+            background-color: #daf2d4;
+        }
+        
+        td.infor-col {
+            background-color: #b5e6a2;
+            text-align: center;
+        }
+        
+        td.obs-col {
+            background-color: #b5e6a2;
+            text-align: left;
+        }
+        
+        .campo-destaque {
+            font-weight: bold;
+            color: #0d47a1;
+        }
+        
+        .x-placeholder {
+            color: #999;
+        }
+        
+        .rowspan-cell {
+            vertical-align: middle;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            color: #666;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            table {
+                font-size: 0.75em;
+            }
+            
+            th, td {
+                padding: 6px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Mapeamento para Integração de Impostos Retidos - Padrão DCTF (INFOR X CSF)</h1>
+        </div>
+
+        <div class="section-header">
+            Dados de Pagamento impostos retidos
+        </div>
+
+        <div class="subsection-header">
+            <span class="compliance">COMPLIANCE</span>
+            <span class="infor">INFOR</span>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th class="compliance-col">Obrig.</th>
+                    <th class="compliance-col">ID</th>
+                    <th class="compliance-col">Campo CSF</th>
+                    <th class="compliance-col">Descrição</th>
+                    <th class="infor-col">Tabela<br>INFOR</th>
+                    <th class="infor-col">Campo<br>INFOR</th>
+                    <th class="infor-col">Datatype</th>
+                    <th class="infor-col">Tamanho</th>
+                    <th class="infor-col">Tabela<br>Referência</th>
+                    <th class="infor-col">Observações/Regras</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="obrig-nao">&nbsp;</td>
+                    <td class="compliance-col">A01</td>
+                    <td class="compliance-col"><span class="campo-destaque">pgtos</span></td>
+                    <td class="compliance-col">Grupo de Pagamento de Impostos Retidos</td>
+                    <td class="infor-col">Inicio de XML</td>
+                    <td class="infor-col">Inicio de XML</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="notice-box">
+            <strong>*Este objeto utiliza 2 querys muito semelhantes, especificadas nas abas deste arquivo.</strong><br><br>
+            Esta aba utiliza como base o arquivo <strong>Pgto Imp Ret</strong>, que possui como principal diferença o filtro pelo campo <em>"iutd"</em> da <em>btfit822 (Data efetiva de pagamento)</em>
+        </div>
+
+        <!-- PIS -->
+        <div class="tax-type-header">PIS</div>
+        
+        <table>
+            <tbody>
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A02</td>
+                    <td class="compliance-col"><span class="campo-destaque">cpfCnpj</span></td>
+                    <td class="compliance-col">CPF/CNPJ do Emitente</td>
+                    <td class="infor-col">Início de Grupo</td>
+                    <td class="infor-col">Início de Grupo</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Tag Pai</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A02a</td>
+                    <td class="compliance-col"><span class="campo-destaque">Cpf</span></td>
+                    <td class="compliance-col">CPF da Empresa</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim rowspan-cell" rowspan="2">SIM</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">A02b</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2"><span class="campo-destaque">Cnpj</span></td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">CPNJ da Empresa</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">btfit822</td>
+                    <td class="infor-col">compnr</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col rowspan-cell" rowspan="2">concat(i.compnr, i.cpcd)<br><br>
+                    Aqui, serão concatenados os valores entre "compnr" e "cpcd".<br>
+                    *O campo "compnr" não foi encontrado na documentação Infor atual para maior detalhamento</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">cpcd</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">18</td>
+                    <td class="infor-col">btfit805.cpcd</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A03</td>
+                    <td class="compliance-col"><span class="campo-destaque">codPart</span></td>
+                    <td class="compliance-col">Código do participante no ERP</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">lobp</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">18</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A04</td>
+                    <td class="compliance-col"><span class="campo-destaque">nroDoc</span></td>
+                    <td class="compliance-col">Número do documento</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">docn</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">12</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A05</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtVcto</span></td>
+                    <td class="compliance-col">Data do vencimento</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">iutd</td>
+                    <td class="infor-col">Date</td>
+                    <td class="infor-col">4</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">dateadd(month, 1, DATEADD(DAY,(DATEPART(DAY,i.iutd)-1)*(-1)+19,i.iutd))<br><br>
+                    A query pega a data i.iutd, força o primeiro dia do mês (-1), ajusta para o dia 19 do mesmo mês e depois adiciona 1 mês.<br>
+                    Exemplo: Se a data inicial for '2024-03-15', o resultado será '2024-04-20'.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A06</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtPgto</span></td>
+                    <td class="compliance-col">Data de Pagamento do imposto Retido</td>
+                    <td class="infor-col">btfit823</td>
+                    <td class="infor-col">iutd</td>
+                    <td class="infor-col">Date</td>
+                    <td class="infor-col">4</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">dateadd(month, 1, DATEADD(DAY,(DATEPART(DAY,i.iutd)-1)*(-1)+19,i.iutd))<br><br>
+                    A query pega a data i.iutd, força o primeiro dia do mês (-1), ajusta para o dia 19 do mesmo mês e depois adiciona 1 mês.<br>
+                    Exemplo: Se a data inicial for '2024-03-15', o resultado será '2024-04-20'.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A07</td>
+                    <td class="compliance-col"><span class="campo-destaque">codImposto</span></td>
+                    <td class="compliance-col">Código do Imposto Retido</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor '4' é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A08</td>
+                    <td class="compliance-col"><span class="campo-destaque">cdTipoRetImp</span></td>
+                    <td class="compliance-col">Código da retenção ou código da DARF relacionada do imposto retido</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">rcpi</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">6</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">when length(it.codret) >= 4 then substring(it.codret, 1, 4) else '5952'<br><br>
+                    Será utilizada a informação do campo apenas se a mesma possuir 4 dígitos ou mais, caso contrário será gravado "5952".<br><br>
+                    *rcpi será chamado "Codret" no subselect usado na query<br>
+                    <em>(select refi, max(rcpi) codret from ln_btfit821 group by refi) it</em></td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A09</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlBaseCalc</span></td>
+                    <td class="compliance-col">Valor da base de cálculo</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">bpir</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A10</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlPrincipal</span></td>
+                    <td class="compliance-col">Valor principal do imposto retido a ser pago</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">vpir</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A11</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlMulta</span></td>
+                    <td class="compliance-col">Valor da multa paga</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor 0 é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A12</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlJuros</span></td>
+                    <td class="compliance-col">Valor dos juros pagos</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor 0 é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A13</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlPgto</span></td>
+                    <td class="compliance-col">Valor do pagamento realizado</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">vpir</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim rowspan-cell" rowspan="2">SIM</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">A14</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2"><span class="campo-destaque">aliq</span></td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">Alíquota aplicada ao imposto</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">btfit822</td>
+                    <td class="infor-col">vpir</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">Double</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">8</td>
+                    <td class="infor-col rowspan-cell" rowspan="2"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col rowspan-cell" rowspan="2">round(i.vpir / i.bpir * 100, 2)<br><br>
+                    Aqui será calculado o percentual entre o valor do PIS pelo valor Base e arredondado em 2 casas decimais.</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">bpir</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A15</td>
+                    <td class="compliance-col"><span class="campo-destaque">perdComp</span></td>
+                    <td class="compliance-col">Número do PERDCOMP</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor NULL é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A16</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlDeducao</span></td>
+                    <td class="compliance-col">Valor da Dedução do Imposto</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">fdva</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A17</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtDocto</span></td>
+                    <td class="compliance-col">Data do documento, seja nota fiscal ou outro tipo</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">iutd</td>
+                    <td class="infor-col">Date</td>
+                    <td class="infor-col">4</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">*A outra query utiliza o campo "date"</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A18</td>
+                    <td class="compliance-col"><span class="campo-destaque">codReceita</span></td>
+                    <td class="compliance-col">Código da receita referente ao "código de retenção de imposto"</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">rcpi</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">6</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">when length(it.codret) = 6 then substring(it.codret, 5, 2) else '07'<br><br>
+                    Será utilizada a informação do campo apenas se a mesma possuir 6 dígitos, caso contrário será gravado "07".<br><br>
+                    *rcpi será chamado "Codret" no subselect usado na query<br>
+                    <em>(select refi, max(rcpi) codret from ln_btfit821 group by refi) it</em></td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A19</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmIndSuspExig</span></td>
+                    <td class="compliance-col">Indicativo de Exigibilidade Suspensa: S- Sim; N-Não</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor NULL é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A20</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmIndDecTerceiro</span></td>
+                    <td class="compliance-col">Indicativo de décimo terceiro salário: S- Sim; N-Não</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor NULL é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A21</td>
+                    <td class="compliance-col"><span class="campo-destaque">codUnidOrg</span></td>
+                    <td class="compliance-col">Codigo da Unidade Organizacional</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor NULL é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A22</td>
+                    <td class="compliance-col"><span class="campo-destaque">codNatRend</span></td>
+                    <td class="compliance-col">Codigo da Natureza do Rendimento</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">rnrc</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">*O campo "rnrc" não foi encontrado na documentação Infor atual para maior detalhamento</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A23</td>
+                    <td class="compliance-col"><span class="campo-destaque">obs</span></td>
+                    <td class="compliance-col">Observações sobre identificação do rendimento</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A24</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlServ</span></td>
+                    <td class="compliance-col">Valor do rendimento bruto, inclusive os rendimentos não tributáveis ou isentos.</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A25</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmBenefNIdent</span></td>
+                    <td class="compliance-col">Indicativo se o beneficiário do recebimento teve sua identificação omitida.</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A26</td>
+                    <td class="compliance-col"><span class="campo-destaque">idDocErp</span></td>
+                    <td class="compliance-col">ID do documento existente no ERP</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- COFINS -->
+        <div class="tax-type-header">COFINS</div>
+        
+        <table>
+            <tbody>
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A02</td>
+                    <td class="compliance-col"><span class="campo-destaque">cpfCnpj</span></td>
+                    <td class="compliance-col">CPF/CNPJ do Emitente</td>
+                    <td class="infor-col">Início de Grupo</td>
+                    <td class="infor-col">Início de Grupo</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Tag Pai</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A02a</td>
+                    <td class="compliance-col"><span class="campo-destaque">Cpf</span></td>
+                    <td class="compliance-col">CPF da Empresa</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim rowspan-cell" rowspan="2">SIM</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">A02b</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2"><span class="campo-destaque">Cnpj</span></td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">CPNJ da Empresa</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">btfit822</td>
+                    <td class="infor-col">compnr</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col rowspan-cell" rowspan="2">*O campo "compnr" não foi encontrado na documentação Infor atual para maior detalhamento<br><br>
+                    concat(i.compnr, i.cpcd)<br><br>
+                    Aqui, serão concatenados os valores entre "compnr" e "cpcd".</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">cpcd</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">18</td>
+                    <td class="infor-col">btfit805.cpcd</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A03</td>
+                    <td class="compliance-col"><span class="campo-destaque">codPart</span></td>
+                    <td class="compliance-col">Código do participante no ERP</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">lobp</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">18</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A04</td>
+                    <td class="compliance-col"><span class="campo-destaque">nroDoc</span></td>
+                    <td class="compliance-col">Número do documento</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">docn</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">12</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A05</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtVcto</span></td>
+                    <td class="compliance-col">Data do vencimento</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">iutd</td>
+                    <td class="infor-col">Date</td>
+                    <td class="infor-col">4</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">dateadd(month, 1, DATEADD(DAY,(DATEPART(DAY,i.iutd)-1)*(-1)+19,i.iutd))<br><br>
+                    A query pega a data i.iutd, força o primeiro dia do mês (-1), ajusta para o dia 19 do mesmo mês e depois adiciona 1 mês.<br>
+                    Exemplo: Se a data inicial for '2024-03-15', o resultado será '2024-04-20'.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A06</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtPgto</span></td>
+                    <td class="compliance-col">Data de Pagamento do imposto Retido</td>
+                    <td class="infor-col">btfit823</td>
+                    <td class="infor-col">iutd</td>
+                    <td class="infor-col">Date</td>
+                    <td class="infor-col">4</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">dateadd(month, 1, DATEADD(DAY,(DATEPART(DAY,i.iutd)-1)*(-1)+19,i.iutd))<br><br>
+                    A query pega a data i.iutd, força o primeiro dia do mês (-1), ajusta para o dia 19 do mesmo mês e depois adiciona 1 mês.<br>
+                    Exemplo: Se a data inicial for '2024-03-15', o resultado será '2024-04-20'.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A07</td>
+                    <td class="compliance-col"><span class="campo-destaque">codImposto</span></td>
+                    <td class="compliance-col">Código do Imposto Retido</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor '5' é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A08</td>
+                    <td class="compliance-col"><span class="campo-destaque">cdTipoRetImp</span></td>
+                    <td class="compliance-col">Código da retenção ou código da DARF relacionada do imposto retido</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">rcco</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">6</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">when length(it.codret) >= 4 then substring(it.codret, 1, 4) else '5952'<br><br>
+                    Será utilizada a informação do campo apenas se a mesma possuir 4 dígitos ou mais, caso contrário será gravado "5952".<br><br>
+                    *rcco será chamado "Codret" no subselect usado na query<br>
+                    <em>(select refi, max(rcco) codret from ln_btfit821 group by refi) it</em></td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A09</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlBaseCalc</span></td>
+                    <td class="compliance-col">Valor da base de cálculo</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">bcor</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A10</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlPrincipal</span></td>
+                    <td class="compliance-col">Valor principal do imposto retido a ser pago</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">vcor</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A11</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlMulta</span></td>
+                    <td class="compliance-col">Valor da multa paga</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor 0 é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A12</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlJuros</span></td>
+                    <td class="compliance-col">Valor dos juros pagos</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor 0 é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A13</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlPgto</span></td>
+                    <td class="compliance-col">Valor do pagamento realizado</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">vcor</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim rowspan-cell" rowspan="2">SIM</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">A14</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2"><span class="campo-destaque">aliq</span></td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">Alíquota aplicada ao imposto</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">btfit822</td>
+                    <td class="infor-col">vcor</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">Double</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">8</td>
+                    <td class="infor-col rowspan-cell" rowspan="2"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col rowspan-cell" rowspan="2">round(i.vcor / i.bcor * 100, 2)<br><br>
+                    Aqui será calculado o percentual entre o valor do COFINS pelo valor Base e arredondado em 2 casas decimais.</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">bcor</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A15</td>
+                    <td class="compliance-col"><span class="campo-destaque">perdComp</span></td>
+                    <td class="compliance-col">Número do PERDCOMP</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor NULL é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A16</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlDeducao</span></td>
+                    <td class="compliance-col">Valor da Dedução do Imposto</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">fdva</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A17</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtDocto</span></td>
+                    <td class="compliance-col">Data do documento, seja nota fiscal ou outro tipo</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">iutd</td>
+                    <td class="infor-col">Date</td>
+                    <td class="infor-col">4</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">*A outra query utiliza o campo "date"</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A18</td>
+                    <td class="compliance-col"><span class="campo-destaque">codReceita</span></td>
+                    <td class="compliance-col">Código da receita referente ao "código de retenção de imposto"</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">rcco</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">6</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">when length(it.codret) = 6 then substring(it.codret, 5, 2) else '07'<br><br>
+                    Será utilizada a informação do campo apenas se a mesma possuir 6 dígitos, caso contrário será gravado "07".<br><br>
+                    *rcco será chamado "Codret" no subselect usado na query<br>
+                    <em>(select refi, max(rcco) codret from ln_btfit821 group by refi) it</em></td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A19</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmIndSuspExig</span></td>
+                    <td class="compliance-col">Indicativo de Exigibilidade Suspensa: S- Sim; N-Não</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor NULL é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A20</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmIndDecTerceiro</span></td>
+                    <td class="compliance-col">Indicativo de décimo terceiro salário: S- Sim; N-Não</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor NULL é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A21</td>
+                    <td class="compliance-col"><span class="campo-destaque">codUnidOrg</span></td>
+                    <td class="compliance-col">Codigo da Unidade Organizacional</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor NULL é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A22</td>
+                    <td class="compliance-col"><span class="campo-destaque">codNatRend</span></td>
+                    <td class="compliance-col">Codigo da Natureza do Rendimento</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">rnrc</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">*O campo "rnrc" não foi encontrado na documentação Infor atual para maior detalhamento</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A23</td>
+                    <td class="compliance-col"><span class="campo-destaque">obs</span></td>
+                    <td class="compliance-col">Observações sobre identificação do rendimento</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A24</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlServ</span></td>
+                    <td class="compliance-col">Valor do rendimento bruto, inclusive os rendimentos não tributáveis ou isentos.</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A25</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmBenefNIdent</span></td>
+                    <td class="compliance-col">Indicativo se o beneficiário do recebimento teve sua identificação omitida.</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A26</td>
+                    <td class="compliance-col"><span class="campo-destaque">idDocErp</span></td>
+                    <td class="compliance-col">ID do documento existente no ERP</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- CSLL -->
+        <div class="tax-type-header">CSLL</div>
+        
+        <table>
+            <tbody>
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A02</td>
+                    <td class="compliance-col"><span class="campo-destaque">cpfCnpj</span></td>
+                    <td class="compliance-col">CPF/CNPJ do Emitente</td>
+                    <td class="infor-col">Início de Grupo</td>
+                    <td class="infor-col">Início de Grupo</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Tag Pai</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A02a</td>
+                    <td class="compliance-col"><span class="campo-destaque">Cpf</span></td>
+                    <td class="compliance-col">CPF da Empresa</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim rowspan-cell" rowspan="2">SIM</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">A02b</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2"><span class="campo-destaque">Cnpj</span></td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">CPNJ da Empresa</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">btfit822</td>
+                    <td class="infor-col">compnr</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col rowspan-cell" rowspan="2">concat(i.compnr, i.cpcd)<br><br>
+                    Aqui, serão concatenados os valores entre "compnr" e "cpcd".<br>
+                    *O campo "compnr" não foi encontrado na documentação Infor atual para maior detalhamento</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">cpcd</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">18</td>
+                    <td class="infor-col">btfit805.cpcd</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A03</td>
+                    <td class="compliance-col"><span class="campo-destaque">codPart</span></td>
+                    <td class="compliance-col">Código do participante no ERP</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">lobp</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">18</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A04</td>
+                    <td class="compliance-col"><span class="campo-destaque">nroDoc</span></td>
+                    <td class="compliance-col">Número do documento</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">docn</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">12</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A05</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtVcto</span></td>
+                    <td class="compliance-col">Data do vencimento</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">iutd</td>
+                    <td class="infor-col">Date</td>
+                    <td class="infor-col">4</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">dateadd(month, 1, DATEADD(DAY,(DATEPART(DAY,i.iutd)-1)*(-1)+19,i.iutd))<br><br>
+                    A query pega a data i.iutd, força o primeiro dia do mês (-1), ajusta para o dia 19 do mesmo mês e depois adiciona 1 mês.<br>
+                    Exemplo: Se a data inicial for '2024-03-15', o resultado será '2024-04-20'.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A06</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtPgto</span></td>
+                    <td class="compliance-col">Data de Pagamento do imposto Retido</td>
+                    <td class="infor-col">btfit823</td>
+                    <td class="infor-col">iutd</td>
+                    <td class="infor-col">Date</td>
+                    <td class="infor-col">4</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">dateadd(month, 1, DATEADD(DAY,(DATEPART(DAY,i.iutd)-1)*(-1)+19,i.iutd))<br><br>
+                    A query pega a data i.iutd, força o primeiro dia do mês (-1), ajusta para o dia 19 do mesmo mês e depois adiciona 1 mês.<br>
+                    Exemplo: Se a data inicial for '2024-03-15', o resultado será '2024-04-20'.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A07</td>
+                    <td class="compliance-col"><span class="campo-destaque">codImposto</span></td>
+                    <td class="compliance-col">Código do Imposto Retido</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor '11' é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A08</td>
+                    <td class="compliance-col"><span class="campo-destaque">cdTipoRetImp</span></td>
+                    <td class="compliance-col">Código da retenção ou código da DARF relacionada do imposto retido</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">rccs</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">6</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">when length(it.codret) >= 4 then substring(it.codret, 1, 4) else '5952'<br><br>
+                    Será utilizada a informação do campo apenas se a mesma possuir 4 dígitos ou mais, caso contrário será gravado "5952".<br><br>
+                    *rccs será chamado "Codret" no subselect usado na query<br>
+                    <em>(select refi, max(rccs) codret from ln_btfit821 group by refi) it</em></td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A09</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlBaseCalc</span></td>
+                    <td class="compliance-col">Valor da base de cálculo</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">bcsr</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A10</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlPrincipal</span></td>
+                    <td class="compliance-col">Valor principal do imposto retido a ser pago</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">vcsr</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A11</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlMulta</span></td>
+                    <td class="compliance-col">Valor da multa paga</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor 0 é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A12</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlJuros</span></td>
+                    <td class="compliance-col">Valor dos juros pagos</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor 0 é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A13</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlPgto</span></td>
+                    <td class="compliance-col">Valor do pagamento realizado</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">vcsr</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim rowspan-cell" rowspan="2">SIM</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">A14</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2"><span class="campo-destaque">aliq</span></td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">Alíquota aplicada ao imposto</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">btfit822</td>
+                    <td class="infor-col">vcsr</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">Double</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">8</td>
+                    <td class="infor-col rowspan-cell" rowspan="2"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col rowspan-cell" rowspan="2">round(i.vcsr / i.bcsr * 100, 2)<br><br>
+                    Aqui será calculado o percentual entre o valor do CSLL pelo valor Base e arredondado em 2 casas decimais.</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">bcsr</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A15</td>
+                    <td class="compliance-col"><span class="campo-destaque">perdComp</span></td>
+                    <td class="compliance-col">Número do PERDCOMP</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor NULL é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A16</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlDeducao</span></td>
+                    <td class="compliance-col">Valor da Dedução do Imposto</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">fdva</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A17</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtDocto</span></td>
+                    <td class="compliance-col">Data do documento, seja nota fiscal ou outro tipo</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">iutd</td>
+                    <td class="infor-col">Date</td>
+                    <td class="infor-col">4</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">*A outra query utiliza o campo "date"</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A18</td>
+                    <td class="compliance-col"><span class="campo-destaque">codReceita</span></td>
+                    <td class="compliance-col">Código da receita referente ao "código de retenção de imposto"</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">rccs</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">6</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">when length(it.codret) = 6 then substring(it.codret, 5, 2) else '07'<br><br>
+                    Será utilizada a informação do campo apenas se a mesma possuir 6 dígitos, caso contrário será gravado "07".<br><br>
+                    *rccs será chamado "Codret" no subselect usado na query<br>
+                    <em>(select refi, max(rccs) codret from ln_btfit821 group by refi) it</em></td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A19</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmIndSuspExig</span></td>
+                    <td class="compliance-col">Indicativo de Exigibilidade Suspensa: S- Sim; N-Não</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor NULL é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A20</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmIndDecTerceiro</span></td>
+                    <td class="compliance-col">Indicativo de décimo terceiro salário: S- Sim; N-Não</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor NULL é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A21</td>
+                    <td class="compliance-col"><span class="campo-destaque">codUnidOrg</span></td>
+                    <td class="compliance-col">Codigo da Unidade Organizacional</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor NULL é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A22</td>
+                    <td class="compliance-col"><span class="campo-destaque">codNatRend</span></td>
+                    <td class="compliance-col">Codigo da Natureza do Rendimento</td>
+                    <td class="infor-col">btfit822</td>
+                    <td class="infor-col">rnrc</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">*O campo "rnrc" não foi encontrado na documentação Infor atual para maior detalhamento</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A23</td>
+                    <td class="compliance-col"><span class="campo-destaque">obs</span></td>
+                    <td class="compliance-col">Observações sobre identificação do rendimento</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A24</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlServ</span></td>
+                    <td class="compliance-col">Valor do rendimento bruto, inclusive os rendimentos não tributáveis ou isentos.</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A25</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmBenefNIdent</span></td>
+                    <td class="compliance-col">Indicativo se o beneficiário do recebimento teve sua identificação omitida.</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A26</td>
+                    <td class="compliance-col"><span class="campo-destaque">idDocErp</span></td>
+                    <td class="compliance-col">ID do documento existente no ERP</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+            </tbody>
+        </table>
+
+
+        <!-- IR -->
+        <div class="tax-type-header">IR</div>
+        
+        <table>
+            <tbody>
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A02</td>
+                    <td class="compliance-col"><span class="campo-destaque">cpfCnpj</span></td>
+                    <td class="compliance-col">CPF/CNPJ do Emitente</td>
+                    <td class="infor-col">Início de Grupo</td>
+                    <td class="infor-col">Início de Grupo</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Tag Pai</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A02a</td>
+                    <td class="compliance-col"><span class="campo-destaque">Cpf</span></td>
+                    <td class="compliance-col">CPF da Empresa</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim rowspan-cell" rowspan="2">SIM</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">A02b</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2"><span class="campo-destaque">Cnpj</span></td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">CPNJ da Empresa</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">btfit820</td>
+                    <td class="infor-col">compnr</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col rowspan-cell" rowspan="2">concat(i.compnr, i.cpcd)<br><br>
+                    Aqui, serão concatenados os valores entre "compnr" e "cpcd".<br>
+                    *O campo "compnr" não foi encontrado na documentação Infor atual para maior detalhamento</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">cpcd</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">18</td>
+                    <td class="infor-col">btfit805.cpcd</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A03</td>
+                    <td class="compliance-col"><span class="campo-destaque">codPart</span></td>
+                    <td class="compliance-col">Código do participante no ERP</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">lobp</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">18</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A04</td>
+                    <td class="compliance-col"><span class="campo-destaque">nroDoc</span></td>
+                    <td class="compliance-col">Número do documento</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">docn</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">12</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A05</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtVcto</span></td>
+                    <td class="compliance-col">Data do vencimento</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">date</td>
+                    <td class="infor-col">Date</td>
+                    <td class="infor-col">4</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">dateadd(month, 1, DATEADD(DAY,(DATEPART(DAY,n.date)-1)*(-1)+19,n.date))<br><br>
+                    A query pega a data n.date, força o primeiro dia do mês (-1), ajusta para o dia 19 do mesmo mês e depois adiciona 1 mês.<br>
+                    Exemplo: Se a data inicial for '2024-03-15', o resultado será '2024-04-20'.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A06</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtPgto</span></td>
+                    <td class="compliance-col">Data de Pagamento do imposto Retido</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">date</td>
+                    <td class="infor-col">Date</td>
+                    <td class="infor-col">4</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">dateadd(month, 1, DATEADD(DAY,(DATEPART(DAY,n.date)-1)*(-1)+19,n.date))<br><br>
+                    A query pega a data n.date, força o primeiro dia do mês (-1), ajusta para o dia 19 do mesmo mês e depois adiciona 1 mês.<br>
+                    Exemplo: Se a data inicial for '2024-03-15', o resultado será '2024-04-20'.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A07</td>
+                    <td class="compliance-col"><span class="campo-destaque">codImposto</span></td>
+                    <td class="compliance-col">Código do Imposto Retido</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor '12' é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A08</td>
+                    <td class="compliance-col"><span class="campo-destaque">cdTipoRetImp</span></td>
+                    <td class="compliance-col">Código da retenção ou código da DARF relacionada do imposto retido</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">cdre</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">5</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">when length(i.cdre) >= 4 then substring(i.cdre, 1, 4) else '1708'<br><br>
+                    Será utilizada a informação do campo apenas se a mesma possuir 4 dígitos ou mais, caso contrário será gravado "1708".</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A09</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlBaseCalc</span></td>
+                    <td class="compliance-col">Valor da base de cálculo</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">irbs</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col">btfit820.irbs</td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A10</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlPrincipal</span></td>
+                    <td class="compliance-col">Valor principal do imposto retido a ser pago</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">virf</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col">btfit820.virf</td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A11</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlMulta</span></td>
+                    <td class="compliance-col">Valor da multa paga</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor 0 é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A12</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlJuros</span></td>
+                    <td class="compliance-col">Valor dos juros pagos</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor 0 é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A13</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlPgto</span></td>
+                    <td class="compliance-col">Valor do pagamento realizado</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">virf</td>
+                    <td class="infor-col">Double</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col">btfit820.virf</td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim rowspan-cell" rowspan="2">SIM</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">A14</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2"><span class="campo-destaque">aliq</span></td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">Alíquota aplicada ao imposto</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">btfit821</td>
+                    <td class="infor-col">virf</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">Double</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">8</td>
+                    <td class="infor-col rowspan-cell" rowspan="2"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col rowspan-cell" rowspan="2">round(i.virf / i.irbs * 100, 2)<br><br>
+                    Aqui será calculado o percentual entre o valor do CSLL pelo valor Base e arredondado em 2 casas decimais.</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">irbs</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A15</td>
+                    <td class="compliance-col"><span class="campo-destaque">perdComp</span></td>
+                    <td class="compliance-col">Número do PERDCOMP</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor NULL é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A16</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlDeducao</span></td>
+                    <td class="compliance-col">Valor da Dedução do Imposto</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor 0 é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A17</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtDocto</span></td>
+                    <td class="compliance-col">Data do documento, seja nota fiscal ou outro tipo</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">date</td>
+                    <td class="infor-col">Date</td>
+                    <td class="infor-col">4</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A18</td>
+                    <td class="compliance-col"><span class="campo-destaque">codReceita</span></td>
+                    <td class="compliance-col">Código da receita referente ao "código de retenção de imposto"</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">cdre</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">5</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">when length(i.cdre) = 6 then substring(i.cdre, 5, 2) else '06'<br><br>
+                    Será utilizada a informação do campo apenas se a mesma possuir 6 dígitos, caso contrário será gravado "06".</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A19</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmIndSuspExig</span></td>
+                    <td class="compliance-col">Indicativo de Exigibilidade Suspensa: S- Sim; N-Não</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor NULL é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A20</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmIndDecTerceiro</span></td>
+                    <td class="compliance-col">Indicativo de décimo terceiro salário: S- Sim; N-Não</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor NULL é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A21</td>
+                    <td class="compliance-col"><span class="campo-destaque">codUnidOrg</span></td>
+                    <td class="compliance-col">Codigo da Unidade Organizacional</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor NULL é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A22</td>
+                    <td class="compliance-col"><span class="campo-destaque">codNatRend</span></td>
+                    <td class="compliance-col">Codigo da Natureza do Rendimento</td>
+                    <td class="infor-col">btfit821</td>
+                    <td class="infor-col">rnrc</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">*O campo "rnrc" não foi encontrado na documentação Infor atual para maior detalhamento</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A23</td>
+                    <td class="compliance-col"><span class="campo-destaque">obs</span></td>
+                    <td class="compliance-col">Observações sobre identificação do rendimento</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A24</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlServ</span></td>
+                    <td class="compliance-col">Valor do rendimento bruto, inclusive os rendimentos não tributáveis ou isentos.</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A25</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmBenefNIdent</span></td>
+                    <td class="compliance-col">Indicativo se o beneficiário do recebimento teve sua identificação omitida.</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A26</td>
+                    <td class="compliance-col"><span class="campo-destaque">idDocErp</span></td>
+                    <td class="compliance-col">ID do documento existente no ERP</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+            </tbody>
+        </table>
+
+    <p style="text-align: center; margin-top: 30px; color: #666; font-size: clamp(12px, 2vw, 14px);">
+        📊<em> Gerado com base na Planilha <b>Impostos Retidos</b></em><br>
+        <small style="display: block; margin-top: 5px; opacity: 0.7;">
+            📁 Constante do arquivo <b>DE x PARA CSF - INFOR - Créditos e Pagamento de Impostos no padrão para DCTF.xlsx</b>
+        </small>
+    </p>
+    <div class="footer">
+        © 2025 Compliance Soluções. Todos os direitos reservados.
+        <p style="font-size: 0.8em;">Integração desenvolvida e mantida por <a href="https://inovarebr.com/"><img src="../favicon_1.png" alt="Inovare" title="Inovare Soluções e Sistemas"></a></p>
+    </div>

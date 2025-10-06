@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabeçalho da NFSe</title>
+    <link rel="icon" href="../favicon.png" type="image/png">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.4;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            flex: 1;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4a86e8, #3367d6);
+            color: white;
+            padding: 20px;
+            margin: -20px -20px 30px -20px;
+            border-radius: 8px 8px 0 0;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #c9daf8, #a4c2f4);
+            color: #000;
+            padding: 12px 15px;
+            margin: 20px 0 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 1.1em;
+            text-align: center;
+        }
+        
+        .subsection-header {
+            background: linear-gradient(135deg, #daf2d4, #b5e6a2);
+            padding: 10px 15px;
+            margin: 15px 0 10px 0;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+        }
+        
+        .subsection-header .compliance {
+            flex: 4;
+            text-align: center;
+        }
+        
+        .subsection-header .infor {
+            flex: 6;
+            text-align: center;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+        
+        th {
+            background-color: #daf2d4;
+            color: #000;
+            padding: 12px 8px;
+            text-align: center;
+            font-weight: 600;
+            border: 1px solid #666;
+            vertical-align: middle;
+        }
+        
+        th.compliance-col {
+            background-color: #daf2d4;
+        }
+        
+        th.infor-col {
+            background-color: #b5e6a2;
+        }
+        
+        td {
+            padding: 10px 8px;
+            border: 1px solid #666;
+            vertical-align: top;
+        }
+        
+        td.obrig-sim {
+            background-color: #daf2d4;
+            font-weight: bold;
+            text-align: left;
+            padding-left: 15px;
+        }
+        
+        td.obrig-nao {
+            background-color: #daf2d4;
+            font-weight: bold;
+            text-align: left;
+            padding-left: 15px;
+        }
+        
+        td.compliance-col {
+            background-color: #daf2d4;
+        }
+        
+        td.infor-col {
+            background-color: #b5e6a2;
+            text-align: center;
+        }
+        
+        td.obs-col {
+            background-color: #b5e6a2;
+            text-align: left;
+        }
+        
+        .campo-destaque {
+            font-weight: bold;
+            color: #0d47a1;
+        }
+        
+        .x-placeholder {
+            color: #999;
+        }
+        
+        .rowspan-cell {
+            vertical-align: middle;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            color: #666;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            table {
+                font-size: 0.75em;
+            }
+            
+            th, td {
+                padding: 6px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Mapamento para ENTRADA de NFSe (INFOR X CSF)</h1>
+        </div>
+
+        <div class="section-header">
+            Dados do Cabeçalho NFSe
+        </div>
+
+        <div class="subsection-header">
+            <span class="compliance">COMPLIANCE</span>
+            <span class="infor">INFOR</span>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th class="compliance-col">Obrig.</th>
+                    <th class="compliance-col">ID</th>
+                    <th class="compliance-col">Campo CSF</th>
+                    <th class="compliance-col">Descrição</th>
+                    <th class="infor-col">Tabela<br>INFOR</th>
+                    <th class="infor-col">Campo<br>INFOR</th>
+                    <th class="infor-col">Datatype</th>
+                    <th class="infor-col">Tamanho</th>
+                    <th class="infor-col">Tabela<br>Referência</th>
+                    <th class="infor-col">Observações/Regras</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A01</td>
+                    <td class="compliance-col"><span class="campo-destaque">notasServico</span></td>
+                    <td class="compliance-col">Grupo de Notas Fiscais de Serviço EFD</td>
+                    <td class="infor-col">Inicio de XML</td>
+                    <td class="infor-col">Inicio de XML</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A02</td>
+                    <td class="compliance-col"><span class="campo-destaque">cpfCnpj</span></td>
+                    <td class="compliance-col">CPF/CNPJ</td>
+                    <td class="infor-col">Início de Grupo</td>
+                    <td class="infor-col">Início de Grupo</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Tag Pai</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A02a</td>
+                    <td class="compliance-col"><span class="campo-destaque">Cpf</span></td>
+                    <td class="compliance-col">CPF da Empresa</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim rowspan-cell" rowspan="2">SIM</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">A02b</td>
+                    <td class="compliance-col rowspan-cell" rowspan="2"><span class="campo-destaque">Cnpj</span></td>
+                    <td class="compliance-col rowspan-cell" rowspan="2">CPNJ da Empresa</td>
+                    <td class="infor-col rowspan-cell" rowspan="2">btfit820</td>
+                    <td class="infor-col">compnr</td>
+                    <td class="infor-col rowspan-cell" rowspan="2"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col rowspan-cell" rowspan="2"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col rowspan-cell" rowspan="2"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col rowspan-cell" rowspan="2">concat(nf.compnr, nf.cpcd)<br><br>Aqui, os campos "compnr" e "cpcd" são concatenados<br>*O campo "compnr" não foi encontrado na documentação Infor atual para maior detalhamento</td>
+                </tr>
+                <tr>
+                    <td class="infor-col">cpcd</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A03</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmIndEmit</span></td>
+                    <td class="compliance-col">Indicador do emitente</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor 1 é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A04</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmIndOper</span></td>
+                    <td class="compliance-col">Indicador da operação</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">ioin</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">1</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A05</td>
+                    <td class="compliance-col"><span class="campo-destaque">codPart</span></td>
+                    <td class="compliance-col">Código do participante cliente/fornecedor</td>
+                    <td class="infor-col">btfit808</td>
+                    <td class="infor-col">bpid</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">18</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">trim(upper(pe.bpid))<br><br>Serão gravados os valores do Parceiro de negócios (bpid) em maiúsculo, removendo os espaçamentos de antes e depois do campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A06</td>
+                    <td class="compliance-col"><span class="campo-destaque">CodigoModeloFiscal</span></td>
+                    <td class="compliance-col">Código do modelo do documento fiscal</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">doty</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">20</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A07</td>
+                    <td class="compliance-col"><span class="campo-destaque">serie</span></td>
+                    <td class="compliance-col">Série do Documento Fiscal</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">seri</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">3</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A08</td>
+                    <td class="compliance-col"><span class="campo-destaque">nroNf</span></td>
+                    <td class="compliance-col">Número do Documento Fiscal</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">docn</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">12</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A09</td>
+                    <td class="compliance-col"><span class="campo-destaque">subSerie</span></td>
+                    <td class="compliance-col">Sub-série do Documento Fiscal</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">rser</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A10</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtEmiss</span></td>
+                    <td class="compliance-col">Data de emissão</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">idat</td>
+                    <td class="infor-col">Date</td>
+                    <td class="infor-col">4</td>
+                    <td class="infor-col">btfit820.idat</td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A11</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtExeServ</span></td>
+                    <td class="compliance-col">Data de execução do serviço</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">sedt</td>
+                    <td class="infor-col">Date</td>
+                    <td class="infor-col">4</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">WHEN cast(nf.sedt as date) < '2020-01-01' THEN null ELSE nf.sedt<br><br>Aqui, é verificado se a Data de Execução do Serviço ocorreu após o início de 2020 para gravação. Caso contrário, será gravado NULL no campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A12</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtSaiEnt</span></td>
+                    <td class="compliance-col">Data da entrada (aquisição) ou saída (prestação do serviço)</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">date</td>
+                    <td class="infor-col">Date</td>
+                    <td class="infor-col">4</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A13</td>
+                    <td class="compliance-col"><span class="campo-destaque">sitDocto</span></td>
+                    <td class="compliance-col">Situação do Documento Fiscal</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">stat</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">1</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A14</td>
+                    <td class="compliance-col"><span class="campo-destaque">chaveNfse</span></td>
+                    <td class="compliance-col">Chave da nota fiscal de serviço eletrônica criada pela prefeitura</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">cnfe</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">50</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A15</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmIndPag</span></td>
+                    <td class="compliance-col">Indicador do tipo de pagamento</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">payt</td>
+                    <td class="infor-col">Byte</td>
+                    <td class="infor-col">1</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A16</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmNatOper</span></td>
+                    <td class="compliance-col">Natureza da Operação</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">iisr</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">1</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">WHEN (nf.iisr is null or nf.iisr = '') THEN '1' else nf.iisr<br><br>Verifica se o Imposto ISS retido (iisr) está vazio e, em caso positivo, retorna 1 no lugar.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A17</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmTipoRps</span></td>
+                    <td class="compliance-col">Tipo de RPS</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A18</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmStatusRps</span></td>
+                    <td class="compliance-col">Status do RPS</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A19</td>
+                    <td class="compliance-col"><span class="campo-destaque">nroRpsSubst</span></td>
+                    <td class="compliance-col">Número do RPS substituído. Informar quando um RPS forsubstituído por outro.</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A20</td>
+                    <td class="compliance-col"><span class="campo-destaque">serieRpsSubst</span></td>
+                    <td class="compliance-col">Série do RPS substituído. Informar quando um RPS forsubstituído por outro.</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">A21</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmStProc</span></td>
+                    <td class="compliance-col">Situação do processo da Nota Fiscal</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Aqui, o valor 0 é diretamente atribuído ao campo.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A22</td>
+                    <td class="compliance-col"><span class="campo-destaque">sistOrig</span></td>
+                    <td class="compliance-col">Sigla do sistema de origem que gerou a Nota Fiscal de Serviço Eletrônica</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">sysc</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">6</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A23</td>
+                    <td class="compliance-col"><span class="campo-destaque">unidOrg</span></td>
+                    <td class="compliance-col">Unidade Organizacional, vinculada a empresa</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A24</td>
+                    <td class="compliance-col"><span class="campo-destaque">dmLegado</span></td>
+                    <td class="compliance-col">NFe de Legado</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A25</td>
+                    <td class="compliance-col"><span class="campo-destaque">cdCidadeModFiscal</span></td>
+                    <td class="compliance-col">Código cidade modelo fiscal</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A26</td>
+                    <td class="compliance-col"><span class="campo-destaque">idNfErp</span></td>
+                    <td class="compliance-col">Identificador do Documento Fiscal no Sistema ERP</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A27</td>
+                    <td class="compliance-col"><span class="campo-destaque">IdEstrangeiro</span></td>
+                    <td class="compliance-col">Identificador de Estrangeiro</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A28</td>
+                    <td class="compliance-col"><span class="campo-destaque">nroAutNfs</span></td>
+                    <td class="compliance-col">Número de autorização da NFSe na Prefeitura</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A29</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtAutNfs</span></td>
+                    <td class="compliance-col">Data de Autorização da NFSe na Prefeitura</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A30</td>
+                    <td class="compliance-col"><span class="campo-destaque">codNatOper</span></td>
+                    <td class="compliance-col">Código de natureza de operação</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">opfc</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">8</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A31</td>
+                    <td class="compliance-col"><span class="campo-destaque">codVerifNfs</span></td>
+                    <td class="compliance-col">Código de verificação da NFSe na Prefeitura</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A32</td>
+                    <td class="compliance-col"><span class="campo-destaque">dtQuitacao</span></td>
+                    <td class="compliance-col">Data de Quitação</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A33</td>
+                    <td class="compliance-col"><span class="campo-destaque">vlTotReceb</span></td>
+                    <td class="compliance-col">Valor Recebido de Terceiros – Emissão NFSe</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A34</td>
+                    <td class="compliance-col"><span class="campo-destaque">cpfCnpj_scp</span></td>
+                    <td class="compliance-col">CPF/CNPJ da Empresa Sociedade em Conta de Participações – SCP</td>
+                    <td class="infor-col">Início de Grupo</td>
+                    <td class="infor-col">Início de Grupo</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Tag Pai</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A34a</td>
+                    <td class="compliance-col"><span class="campo-destaque">Cpf</span></td>
+                    <td class="compliance-col">CPF da Empresa</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A34b</td>
+                    <td class="compliance-col"><span class="campo-destaque">Cnpj</span></td>
+                    <td class="compliance-col">CPNJ da Empresa</td>
+                    <td class="infor-col">btfit820</td>
+                    <td class="infor-col">compnr, cpcd</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">18</td>
+                    <td class="infor-col">X, btfit805.cpcd</td>
+                    <td class="obs-col">concat(nf.compnr, nf.cpcd)<br><br>Aqui, os campos "compnr" e "cpcd" são concatenados</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">A35</td>
+                    <td class="compliance-col"><span class="campo-destaque">codNatRend</span></td>
+                    <td class="compliance-col">Código da Natureza de Rendimento</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-header">
+            Dados da Informação do Participante
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th class="compliance-col">Obrig.</th>
+                    <th class="compliance-col">ID</th>
+                    <th class="compliance-col">Campo CSF</th>
+                    <th class="compliance-col">Descrição</th>
+                    <th class="infor-col">Tabela<br>INFOR</th>
+                    <th class="infor-col">Campo<br>INFOR</th>
+                    <th class="infor-col">Datatype</th>
+                    <th class="infor-col">Tamanho</th>
+                    <th class="infor-col">Tabela<br>Referência</th>
+                    <th class="infor-col">Observações/Regras</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="obrig-sim">&nbsp;</td>
+                    <td class="compliance-col">G01</td>
+                    <td class="compliance-col"><span class="campo-destaque">participante</span></td>
+                    <td class="compliance-col">Grupo de informações do Participante</td>
+                    <td class="infor-col">Início de XML</td>
+                    <td class="infor-col">Início de XML</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">G02</td>
+                    <td class="compliance-col"><span class="campo-destaque">nome</span></td>
+                    <td class="compliance-col">Razão Social ou Nome do destinatário</td>
+                    <td class="infor-col">btfit808</td>
+                    <td class="infor-col">desa</td>
+                    <td class="infor-col">Multibyte</td>
+                    <td class="infor-col">280</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">WHEN '' THEN pe.desa<br>WHEN null THEN pe.desa<br>ELSE pe.desa<br><br>Aqui, foi utilizada a condição para garantir que, independente do que venha no campo "desa", este seja sempre utilizado na gravação.<br>*O alias (apelido) do campo na query de extração é "terceiroNome"</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">G03</td>
+                    <td class="compliance-col"><span class="campo-destaque">utilEndEmit</span></td>
+                    <td class="compliance-col">Indica o endereço que será utilizado para o participante.</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-header">
+            Dados da Informação de Endereço
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th class="compliance-col">Obrig.</th>
+                    <th class="compliance-col">ID</th>
+                    <th class="compliance-col">Campo CSF</th>
+                    <th class="compliance-col">Descrição</th>
+                    <th class="infor-col">Tabela<br>INFOR</th>
+                    <th class="infor-col">Campo<br>INFOR</th>
+                    <th class="infor-col">Datatype</th>
+                    <th class="infor-col">Tamanho</th>
+                    <th class="infor-col">Tabela<br>Referência</th>
+                    <th class="infor-col">Observações/Regras</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="obrig-sim">&nbsp;</td>
+                    <td class="compliance-col">H01</td>
+                    <td class="compliance-col"><span class="campo-destaque">endereco</span></td>
+                    <td class="compliance-col">Grupo de informações do Endereço</td>
+                    <td class="infor-col">Início de XML</td>
+                    <td class="infor-col">Início de XML</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">H02</td>
+                    <td class="compliance-col"><span class="campo-destaque">logradouro</span></td>
+                    <td class="compliance-col">Logradouro do destinatário (Endereço)</td>
+                    <td class="infor-col">btfit809</td>
+                    <td class="infor-col">logr</td>
+                    <td class="infor-col">Multibyte</td>
+                    <td class="infor-col">240</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">substring(trim(pe.logr),1,60)<br><br>Serão gravados os 60 primeiros carcteres, retirando os espaçamentos do início e do fim.<br>*O alias (apelido) do campo na query de extração é "terceiroLograd"</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">H03</td>
+                    <td class="compliance-col"><span class="campo-destaque">numero</span></td>
+                    <td class="compliance-col">Número do logradouro</td>
+                    <td class="infor-col">btfit809</td>
+                    <td class="infor-col">hono</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">10</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">substring(trim(pe.hono),1,10)<br><br>Serão gravados os 10 primeiros carcteres, retirando os espaçamentos do início e do fim.<br>*O alias (apelido) do campo na query de extração é "terceiroNro"</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">H04</td>
+                    <td class="compliance-col"><span class="campo-destaque">complemento</span></td>
+                    <td class="compliance-col">Complemento do logradouro</td>
+                    <td class="infor-col">btfit809</td>
+                    <td class="infor-col">cplm</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">40</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">substring(trim(pe.cplm),1,60)<br><br>Serão gravados os 60 primeiros carcteres, retirando os espaçamentos do início e do fim.<br>*O alias (apelido) do campo na query de extração é "terceiroCompl"</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">H05</td>
+                    <td class="compliance-col"><span class="campo-destaque">bairro</span></td>
+                    <td class="compliance-col">Bairro</td>
+                    <td class="infor-col">btfit809</td>
+                    <td class="infor-col">dist</td>
+                    <td class="infor-col">Multibyte</td>
+                    <td class="infor-col">120</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">substring(trim(pe.dist),1,60)<br><br>Serão gravados os 60 primeiros carcteres, retirando os espaçamentos do início e do fim.<br>*O alias (apelido) do campo na query de extração é "terceiroBairro"</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">H06</td>
+                    <td class="compliance-col"><span class="campo-destaque">cidade</span></td>
+                    <td class="compliance-col">Descrição da cidade</td>
+                    <td class="infor-col">btfit812</td>
+                    <td class="infor-col">dsca</td>
+                    <td class="infor-col">Multibyte</td>
+                    <td class="infor-col">120</td>
+                    <td class="infor-col">btfit300.dsca</td>
+                    <td class="obs-col">substring(trim(pe.dsca),1,150)<br><br>Serão gravados os 150 primeiros carcteres, retirando os espaçamentos do início e do fim.<br>*O alias (apelido) do campo na query de extração é "terceiroCidade"</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">H07</td>
+                    <td class="compliance-col"><span class="campo-destaque">uf</span></td>
+                    <td class="compliance-col">Sigla da UF da cidade</td>
+                    <td class="infor-col">btfit809</td>
+                    <td class="infor-col">cste</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">2</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">*O alias (apelido) do campo na query de extração é "terceiroUf"</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">H08</td>
+                    <td class="compliance-col"><span class="campo-destaque">ibgeCidade</span></td>
+                    <td class="compliance-col">Código IBGE do município. Código da cidade do emitente do Documento Fiscal.</td>
+                    <td class="infor-col">btfit809</td>
+                    <td class="infor-col">ctyc</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">15</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">WHEN pe.cste = 'EX' THEN '9999999'<br>WHEN pe.cste != 'EX' and length(pe.ibge) = 0 THEN substring(trim(pe.ctyc),8,7)<br>ELSE pe.ibge<br><br>Aqui, é validado se o Estado para dedução municipal (cste) está com 'EX', e em caso positivo, será gravado 9999999 no campo. Em caso negativo, se não for 'EX' em "cste" e não houver nada no Código IBGE (ibge), então será utilizado a informação da Cidade (ctyc), de forma parcial, pegando 7 caracteres, a partir do oitavo, e retirando os espaçamentos do início e do fim.<br>*O alias (apelido) do campo na query de extração é "terceiroCidadeIbge"</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">H09</td>
+                    <td class="compliance-col"><span class="campo-destaque">cep</span></td>
+                    <td class="compliance-col">CEP</td>
+                    <td class="infor-col">btfit809</td>
+                    <td class="infor-col">pstc</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">10</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">isnull(substring(replace(replace(pe.pstc, '-', ''), '.', ''),1,8), '00000000')<br><br>Como tratamento do campo "pstc", serão subsituídos os pontos e traços que houverem, e após, serão gravados os primeiros 8 caracteres. Caso o campo esteja nulo, será gravado 00000000 como valor padrão.<br>*O alias (apelido) do campo na query de extração é "terceiroCep"</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">H10</td>
+                    <td class="compliance-col"><span class="campo-destaque">codSiscomexPais</span></td>
+                    <td class="compliance-col">Código Siscomex do País</td>
+                    <td class="infor-col">btfit809</td>
+                    <td class="infor-col">ccty</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">3</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">WHEN pe.cste != 'EX' then '1058' ELSE pe.ccty<br><br>Aqui, é validado se o Estado para dedução municipal (cste) está com valor diferente de 'EX', e em caso positivo, será gravado 1058. Caso contrário, é utilizada a informação do País para dedução municipal (ccty).<br>*O alias (apelido) do campo na query de extração é "terceiroCodSiscomex"</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">H11</td>
+                    <td class="compliance-col"><span class="campo-destaque">pais</span></td>
+                    <td class="compliance-col">Descrição do país</td>
+                    <td class="infor-col">btfit809</td>
+                    <td class="infor-col">ccty</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">3</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">WHEN 'BRA' THEN 'Brasil' ELSE pe.ccty<br><br>Caso seja encontrada a sigla "BRA" no campo em questão, esta será convertida para string "Brasil". Nos demais casos, prevalece o que já estiver no campo.<br>*O alias (apelido) do campo na query de extração é "terceiroPais"</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-header">
+            Dados de Informação do Contato
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th class="compliance-col">Obrig.</th>
+                    <th class="compliance-col">ID</th>
+                    <th class="compliance-col">Campo CSF</th>
+                    <th class="compliance-col">Descrição</th>
+                    <th class="infor-col">Tabela<br>INFOR</th>
+                    <th class="infor-col">Campo<br>INFOR</th>
+                    <th class="infor-col">Datatype</th>
+                    <th class="infor-col">Tamanho</th>
+                    <th class="infor-col">Tabela<br>Referência</th>
+                    <th class="infor-col">Observações/Regras</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="obrig-sim">&nbsp;</td>
+                    <td class="compliance-col">I01</td>
+                    <td class="compliance-col"><span class="campo-destaque">contato</span></td>
+                    <td class="compliance-col">Grupo de informação do contato</td>
+                    <td class="infor-col">Início de XML</td>
+                    <td class="infor-col">Início de XML</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">I02</td>
+                    <td class="compliance-col"><span class="campo-destaque">telefone</span></td>
+                    <td class="compliance-col">Número do telefone do destinatário.</td>
+                    <td class="infor-col">btfit809</td>
+                    <td class="infor-col">pho1</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">15</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">substring(replace(replace(replace(replace(pe.pho1,'-', ''), '(', ''), ')', ''), ' ', ''),1,14)<br><br>Como tratamento do campo "pho1", serão subsituídos os traços, parênteses e espaçamentos que houverem, e após, serão gravados os primeiros 14 caracteres.<br>*O alias (apelido) do campo na query de extração é "terceiroFone"</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">I03</td>
+                    <td class="compliance-col"><span class="campo-destaque">email</span></td>
+                    <td class="compliance-col">E-mail do destinatário utilizado para recepção da NF-e.</td>
+                    <td class="infor-col">btfit809</td>
+                    <td class="infor-col">mail</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">50</td>
+                    <td class="infor-col">btfit808.mail</td>
+                    <td class="obs-col">lower(substring(trim(pe.mail),1,60))<br><br>Aqui, serão utilizados, em minúsculo, os primeiros 60 caracteres do campo "mail", retirando os espaçamentos iniciais e finais.<br>*O alias (apelido) do campo na query de extração é "terceiroEmail"</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-header">
+            Dados de Informações de documentos
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th class="compliance-col">Obrig.</th>
+                    <th class="compliance-col">ID</th>
+                    <th class="compliance-col">Campo CSF</th>
+                    <th class="compliance-col">Descrição</th>
+                    <th class="infor-col">Tabela<br>INFOR</th>
+                    <th class="infor-col">Campo<br>INFOR</th>
+                    <th class="infor-col">Datatype</th>
+                    <th class="infor-col">Tamanho</th>
+                    <th class="infor-col">Tabela<br>Referência</th>
+                    <th class="infor-col">Observações/Regras</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="obrig-sim">&nbsp;</td>
+                    <td class="compliance-col">J01</td>
+                    <td class="compliance-col"><span class="campo-destaque">documentos</span></td>
+                    <td class="compliance-col">Grupo de informações de documentos</td>
+                    <td class="infor-col">Início de XML</td>
+                    <td class="infor-col">Início de XML</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Sem observações</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">J02</td>
+                    <td class="compliance-col"><span class="campo-destaque">cpfCnpj</span></td>
+                    <td class="compliance-col">CPF/CNPJ</td>
+                    <td class="infor-col">Início de Grupo</td>
+                    <td class="infor-col">Início de Grupo</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Tag Pai</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">J02A</td>
+                    <td class="compliance-col"><span class="campo-destaque">Cpf</span></td>
+                    <td class="compliance-col">CPF do Participante</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">Este campo não é utilizado pela query de extração INFOR.</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-sim">SIM</td>
+                    <td class="compliance-col">J02B</td>
+                    <td class="compliance-col"><span class="campo-destaque">Cnpj</span></td>
+                    <td class="compliance-col">CPNJ do Participante</td>
+                    <td class="infor-col">btfit808</td>
+                    <td class="infor-col">fovn</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">19</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">substring(trim(replace(replace(pe.fovn, '/', ''), '-', '')),1,14)<br><br>Como tratamento do campo "fovn", serão removidos espaçamentos, traços e barras que houverem, e após, serão utilizados os 14 primeiros caracteres do campo.<br>*O alias (apelido) do campo na query de extração é "terceiroCnpj"</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">J03</td>
+                    <td class="compliance-col"><span class="campo-destaque">ie</span></td>
+                    <td class="compliance-col">Inscrição estadual.</td>
+                    <td class="infor-col">btfit809</td>
+                    <td class="infor-col">stin</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">20</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">substring(trim(replace(replace(pe.stin, '-', ''), '.', '')),1,14)<br><br>Como tratamento do campo "stin", serão removidos espaçamentos, traços e pontos que houverem, e após, serão utilizados os 14 primeiros caracteres do campo.<br>*O alias (apelido) do campo na query de extração é "terceiroIe"</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">J04</td>
+                    <td class="compliance-col"><span class="campo-destaque">inscricaoMunicipal</span></td>
+                    <td class="compliance-col">Inscrição Municipal</td>
+                    <td class="infor-col">btfit809</td>
+                    <td class="infor-col">ctin</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">15</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">substring(trim(replace(replace(pe.ctin, '-', ''), '.', '')),1,15)<br><br>Como tratamento do campo "ctin", serão removidos espaçamentos, traços e pontos que houverem, e após, serão utilizados os 14 primeiros caracteres do campo.<br>*O alias (apelido) do campo na query de extração é "terceiroIm"</td>
+                </tr>
+                
+                <tr>
+                    <td class="obrig-nao">NÃO</td>
+                    <td class="compliance-col">J05</td>
+                    <td class="compliance-col"><span class="campo-destaque">suframa</span></td>
+                    <td class="compliance-col">Inscrição na SUFRAMA.</td>
+                    <td class="infor-col">btfit809</td>
+                    <td class="infor-col">insu</td>
+                    <td class="infor-col">C</td>
+                    <td class="infor-col">15</td>
+                    <td class="infor-col"><span class="x-placeholder">X</span></td>
+                    <td class="obs-col">WHEN length(trim(replace(replace(pe.insu, '-', ''), '.', ''))) > 9 THEN 'BigLength'<br>ELSE trim(replace(replace(pe.insu, '-', ''), '.', ''))<br><br>Aqui, caso após a remoção dos traços, pontos e espaçamentos o tamanho do conteúdo de "insu" ainda seja maior que 9, será gravado "BigLenght". Caso contrário prevalece a Inscrição SUFRAMA tratada (insu).<br>*O alias (apelido) do campo na query de extração é "terceiroSuframa"</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <p style="text-align: center; margin-top: 30px; color: #666; font-size: clamp(12px, 2vw, 14px);">
+        📊<em> Gerado com base na Planilha <b>Cabeçalho</b></em><br>
+        <small style="display: block; margin-top: 5px; opacity: 0.7;">
+            📁 Constante do arquivo <b>DE x PARA CSF - INFOR - NFSe Entrada.xlsx</b>
+        </small>
+    </p>
+    <div class="footer">
+        &copy; 2025 Compliance Soluções. Todos os direitos reservados.
+        <p style="font-size: 0.8em;">Integração desenvolvida e mantida por <a href="https://inovarebr.com/"><img src="../favicon_1.png" alt="Inovare" title="Inovare Soluções e Sistemas"></a></p>
+    </div>
+</body>
+</html>
